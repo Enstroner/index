@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profic - Private Search Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+            min-height: 100vh;
+        }
+        
+        .search-input {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .logo {
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+    </style>
+</head>
+<body class="bg-black text-white hero-bg flex flex-col">
+    <!-- Top Navigation -->
+    <nav class="flex items-center justify-between px-8 py-5">
+        <div class="flex items-center gap-8">
+            <div onclick="window.location.reload()" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">P</div>
+                <div>
+                    <span class="logo text-3xl tracking-tighter">Profic</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-6 text-sm">
+                <a href="#" class="hover:text-blue-400 transition-colors">Search</a>
+                <a href="#" class="hover:text-blue-400 transition-colors">AI</a>
+                <a href="#" class="hover:text-blue-400 transition-colors">News</a>
+                <a href="#" class="hover:text-blue-400 transition-colors">Wallet</a>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div class="flex items-center bg-white/10 backdrop-blur-md rounded-full px-4 py-1.5 text-sm">
+                <i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i>
+                <span class="text-emerald-400 font-medium">Protected</span>
+            </div>
+            
+            <button onclick="toggleMenu()" class="w-9 h-9 flex items-center justify-center hover:bg-white/10 rounded-xl transition-colors">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col items-center justify-center px-6 -mt-12">
+        <div class="w-full max-w-2xl">
+            <!-- Logo -->
+            <div class="flex justify-center mb-10">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl flex items-center justify-center shadow-2xl">
+                        <span class="text-5xl font-black tracking-tighter">P</span>
+                    </div>
+                    <div>
+                        <span class="logo text-7xl tracking-[-0.07em]">Profic</span>
+                        <p class="text-blue-400 text-sm font-medium tracking-widest -mt-1">PRIVATE • FAST • SECURE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative group">
+                <div class="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400">
+                    <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+                </div>
+                <input 
+                    id="searchInput"
+                    type="text" 
+                    placeholder="Search the web privately..."
+                    class="search-input w-full bg-white/10 backdrop-blur-xl border border-white/20 focus:border-blue-500 rounded-3xl py-7 pl-16 pr-16 text-xl outline-none placeholder-gray-400"
+                    onkeydown="if(event.key === 'Enter') performSearch()">
+                
+                <div class="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                    <button onclick="performSearch()" 
+                            class="bg-blue-600 hover:bg-blue-500 transition-colors text-white px-8 py-3 rounded-2xl font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Voice / Camera -->
+            <div class="flex justify-center gap-8 mt-6 text-gray-400">
+                <button onclick="fakeVoiceSearch()" class="flex flex-col items-center hover:text-white transition-colors">
+                    <div class="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-2xl flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-microphone text-2xl"></i>
+                    </div>
+                    <span class="text-xs">Voice</span>
+                </button>
+                <button onclick="fakeImageSearch()" class="flex flex-col items-center hover:text-white transition-colors">
+                    <div class="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-2xl flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-camera text-2xl"></i>
+                    </div>
+                    <span class="text-xs">Image</span>
+                </button>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="mt-16">
+                <p class="text-center text-gray-400 text-sm mb-6">Quick access</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-3xl mx-auto">
+                    <a href="https://github.com" target="_blank" class="quick-tile">
+                        <div class="w-12 h-12 bg-gradient-to-br from-gray-700 to-black rounded-2xl flex items-center justify-center text-3xl mb-3">🐙</div>
+                        <p class="text-sm font-medium">GitHub</p>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="quick-tile">
+                        <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center text-3xl mb-3">📺</div>
+                        <p class="text-sm font-medium">YouTube</p>
+                    </a>
+                    <a href="https://gmail.com" target="_blank" class="quick-tile">
+                        <div class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center text-3xl mb-3">✉️</div>
+                        <p class="text-sm font-medium">Gmail</p>
+                    </a>
+                    <a href="https://reddit.com" target="_blank" class="quick-tile">
+                        <div class="w-12 h-12 bg-orange-600 rounded-2xl flex items-center justify-center text-3xl mb-3">📌</div>
+                        <p class="text-sm font-medium">Reddit</p>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="quick-tile">
+                        <div class="w-12 h-12 bg-black rounded-2xl flex items-center justify-center text-3xl mb-3">𝕏</div>
+                        <p class="text-sm font-medium">X</p>
+                    </a>
+                    <a href="#" onclick="addNewShortcut()" class="quick-tile border border-dashed border-white/30 hover:border-white/50">
+                        <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-3xl mb-3">+</div>
+                        <p class="text-sm font-medium text-gray-400">Add</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-6 px-8 text-sm text-gray-400 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-white/10">
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors">Settings</a>
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="hover:text-white transition-colors">Help</a>
+        </div>
+        
+        <div class="flex items-center gap-2">
+            <span class="text-emerald-400">●</span>
+            <span>Profic is privacy-first</span>
+        </div>
+        
+        <div class="text-xs">
+            Made with ❤️ for privacy
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-lg border-t border-white/10 py-3 px-6 flex justify-around text-2xl">
+        <i class="fa-solid fa-house"></i>
+        <i class="fa-solid fa-compass"></i>
+        <i class="fa-solid fa-bookmark"></i>
+        <i class="fa-solid fa-history"></i>
+    </div>
+
+    <script>
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.open(`https://search.brave.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+        
+        function fakeVoiceSearch() {
+            alert("🎙️ Voice search activated!\n\n(Simulated - speak your query in a real browser extension)");
+        }
+        
+        function fakeImageSearch() {
+            alert("📸 Image search ready!\n\nUpload or drag an image to search");
+        }
+        
+        function toggleMenu() {
+            alert("Profic Menu:\n\n• New Tab\n• History\n• Downloads\n• Bookmarks\n• Settings\n• Brave Rewards (simulated)");
+        }
+        
+        function addNewShortcut() {
+            const name = prompt("Shortcut name:");
+            if (name) {
+                alert(`Shortcut "${name}" would be added here in a real Profic browser.`);
+            }
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '/' && document.getElementById('searchInput') !== document.activeElement) {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+        
+        // Tailwind script already loaded via CDN
+        
+        // Random motivational quote on load
+        window.onload = function() {
+            const quotes = [
+                "Privacy is power.",
+                "Search without being tracked.",
+                "Your data stays yours."
+            ];
+            console.log("%c" + quotes[Math.floor(Math.random()*quotes.length)], "color: #60a5fa; font-style: italic;");
+        };
+    </script>
+</body>
+</html>
